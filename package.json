@@ -1,6 +1,6 @@
 {
   "name": "hunter-browser-mcp",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "MCP server for bug-bounty browser control: navigation, JS bundle mining, API/XHR inventory, auth capture, and request replay",
   "type": "module",
   "main": "server.js",

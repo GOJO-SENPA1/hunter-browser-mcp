@@ -12,8 +12,9 @@ if (!existsSync(exe)) {
   const pwDir = dirname(require.resolve('playwright/package.json'));
   const cli = join(pwDir, 'cli.js');
   process.stderr.write(`[hunter-browser] Chromium not found, installing: ${exe}\n`);
+  // stdout is the MCP stdio channel: send installer output to stderr only.
   const r = spawnSync(process.execPath, [cli, 'install', 'chromium'], {
-    stdio: ['ignore', 'inherit', 'inherit'],
+    stdio: ['ignore', 2, 2],
     env: process.env,
   });
   if (r.status !== 0) {
